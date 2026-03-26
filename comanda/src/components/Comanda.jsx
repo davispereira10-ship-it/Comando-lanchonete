@@ -6,6 +6,10 @@ function Comanda({ pedidos }) {
     return acc + (item.precoUnitario * item.quantidade);
   }, 0);
 
+  const taxaServico = valorTotal * 0.10; // Calcula 10% do valor total
+
+  const valorComTaxa = valorTotal + taxaServico; // Valor total com a taxa de serviço
+
   return (
     <div className={styles.recibo}>
         <div className={styles.cabecalho}>
@@ -31,12 +35,17 @@ function Comanda({ pedidos }) {
       </ul>
       <hr className={styles.linhaDivisoria} />
       
-      <div className={styles.totalDiv}>
-        <span>Total a Pagar:</span>
-        <span className={styles.valorTotal}>R$ {valorTotal.toFixed(2)}</span>
+      <div className={styles.itemLista}>
+        <span>Taxa de Serviço (10%):</span>
+        <span >R$ {taxaServico.toFixed(2)}</span>
       </div>
 
-    </div>
+      <div className={styles.totalDiv}>
+        <span>Total a Pagar:</span>
+        <span className={styles.valorTotal}>R$ {valorComTaxa.toFixed(2)}</span>
+      </div>
+ </div>
+    
   );
 }
 
